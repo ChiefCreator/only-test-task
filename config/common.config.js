@@ -112,7 +112,7 @@ export default {
         use: ["html-loader"]
       },
       {
-        test: /\.(s[ac]|c)ss$/i,
+        test: /\.module\.(s[ac]ss|css)$/i,
         use: [
           MiniCssExtractPlugin.loader,
           {
@@ -121,7 +121,6 @@ export default {
               esModule: true,
               modules: {
                 localIdentName: "[name]__[local]__[hash:base64:5]",
-                namedExport: true,
               },
             },
           },
@@ -137,11 +136,25 @@ export default {
               },
             },
           },
+          "sass-loader",
         ],
       },
       {
-        test: /\.(s[ac])ss$/i,
-        use: ["sass-loader"],
+        test: /\.(s[ac]ss|css)$/i,
+        exclude: /\.module\.(s[ac]ss|css)$/i,
+        use: [
+          MiniCssExtractPlugin.loader,
+          "css-loader",
+          {
+            loader: "postcss-loader",
+            options: {
+              postcssOptions: {
+                plugins: [["postcss-preset-env"]],
+              },
+            },
+          },
+          "sass-loader",
+        ],
       },
       {
         test: /\.(png|jpe?g|gif|svg|webp|ico)$/i,
