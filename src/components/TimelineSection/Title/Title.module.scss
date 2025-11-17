@@ -1,0 +1,16 @@
+.titleWrapper {
+	display: flex;
+	gap: 78px;
+}
+
+.title {
+	max-width: 353px;
+	line-height: 120%;
+	font-weight: 700;
+	font-size: 56px;
+}
+
+.stick {
+	width: 5px;
+	background: linear-gradient(0, var(--color-secondary), var(--color-tertiary));
+}
