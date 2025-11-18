@@ -1,0 +1,22 @@
+.button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	aspect-ratio: 1;
+	background-color: white;
+	box-shadow: 0 0 10px rgb(214, 214, 252);
+	border-radius: 50%;
+}
+
+.arrow {
+	display: flex;
+	width: 14px;
+	aspect-ratio: 1;
+	stroke: var(--color-primary);
+	fill: none;
+
+	&Next {
+		transform: rotate(180deg);
+	}
+}

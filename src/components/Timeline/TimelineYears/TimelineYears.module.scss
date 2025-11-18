@@ -1,4 +1,6 @@
 .years {
+	transition: transform .6s var(--transition-primary);
+	display: block;
 	white-space: nowrap;
 	word-wrap: nowrap;
 	font-size: 200px;

@@ -3,8 +3,10 @@
 
 	&Container {
 		display: flex;
+		flex-direction: column;
 		align-items: center;
 		justify-content: center;
+		padding: 0 80px;
 
 		position: relative;
 	}
@@ -14,15 +16,12 @@
 	}
 }
 
-.years {
-	position: absolute;
-	left: 50%;
-	top: 50%;
-	transform: translate(-50%, -50%);
+.pagination {
+	margin-right: auto;
+	margin-top: 40px;
+	transform: translateY(-50%);
 }
 
-.pagination {
-	position: absolute;
-	left: 0;
-	bottom: 0;
+.eventSlider {
+	margin-top: 56px;
 }
