@@ -1,6 +1,8 @@
 import TimelineSection from "../../components/TimelineSection/TimelineSection";
 import Container from "../../components/utils/Container/Container";
 
+import { historyTimelineData } from "../../constants/historyTimelineData_1";
+
 import "./../../assets/styles/index.scss";
 
 export default function App() {
@@ -8,6 +10,7 @@ export default function App() {
     <Container>
       <TimelineSection
         title="Исторические даты"
+        data={historyTimelineData}
       />
     </Container>
   );
