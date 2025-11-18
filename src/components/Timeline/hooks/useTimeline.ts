@@ -8,12 +8,8 @@ export function useTimeline(items: Timeline[]) {
   const length = items.length;
   const step = 360 / length;
 
-  const next = useCallback(() => setIndex((i) => (i + 1) % items.length), [setIndex]);
-
-  const prev = useCallback(() => setIndex((i) => (i - 1 + items.length) % items.length), [setIndex]);
-
-  const changeIndex = useCallback((i: number) => {
-    const raw = (i - index) % length;
+  const changeAngle = (newIndex: number) => {
+    const raw = (newIndex - index) % length;
 
     const shortest =
       raw > length / 2
@@ -23,6 +19,24 @@ export function useTimeline(items: Timeline[]) {
           : raw;
 
     setAngle(prev => prev - shortest * step);
+  }
+
+  const next = useCallback(() => {
+    const newIndex = (index + 1) % length;
+
+    changeAngle(newIndex);
+    setIndex(newIndex);
+  }, [index, setAngle, setIndex]);
+
+  const prev = useCallback(() => {
+    const newIndex = (index - 1 + length) % length % length;
+
+    changeAngle(newIndex);
+    setIndex(newIndex);
+  }, [index, setAngle, setIndex]);
+
+  const changeIndex = useCallback((i: number) => {
+    changeAngle(i);
     setIndex(i);
   }, [step, index, setAngle, setIndex]);
 

@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { BaseComponent } from "../../types/root/baseComponent";
 import { useTimeline } from "./hooks/useTimeline";
 import { TimelineProvider } from "./hooks/useTimelineContext";
+import Pagination from "./Pagination/Pagination";
 import styles from "./Timeline.module.scss";
 import TimelineCircle from "./TimelineCircle/TimelineCircle";
 import TimelineYears from "./TimelineYears/TimelineYears";
@@ -19,13 +20,19 @@ export default function Timeline({ className, data }: TimelineProps) {
 	return (
 		<TimelineProvider value={timelineData}>
 			<div className={clsx(styles.timeline, className)}>
-				<TimelineYears
-					className={styles.years}
-					start={current.range[0]}
-					end={current.range[1]}
-				/>
+				<div className={styles.timelineContainer}>
+					<TimelineYears
+						className={styles.years}
+						start={current.range[0]}
+						end={current.range[1]}
+					/>
 
-				<TimelineCircle className={styles.circle} data={data} />
+					<TimelineCircle className={styles.circle} data={data} />
+				</div>
+
+				<div className={styles.timelineAbsoluteContainer}>
+					<Pagination className={styles.pagination} />
+				</div>
 			</div>
 		</TimelineProvider>
 	)
