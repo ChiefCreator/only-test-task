@@ -5,6 +5,7 @@ import Point from "./Point/Point";
 
 import clsx from "clsx";
 import { useCalcCirclePositions } from "../hooks/useCalcCirclePositions";
+import { useTimelineContext } from "../hooks/useTimelineContext";
 import styles from "./TimelineCircle.module.scss";
 
 interface TimelineCircleProps extends BaseComponent {
@@ -15,16 +16,20 @@ export default memo(function TimelineCircle({ className, data }: TimelineCircleP
 	const circleRef = useRef<HTMLDivElement>(null);
 	const positions = useCalcCirclePositions(circleRef, data.length);
 
+	const { index, angle, changeIndex } = useTimelineContext();
+
   return (
-    <div className={clsx(styles.circle, className)} ref={circleRef}>
+    <div className={clsx(styles.circle, className)} ref={circleRef} style={{ transform: `rotate(${angle}deg)` }}>
 			<div className={styles.points}>
 				{data.map(({ title }, i) => (
 					<Point
 						key={i}
+						isActive={index === i}
 						title={title}
 						index={i + 1}
 						x={positions[i]?.x}
 						y={positions[i]?.y}
+						onClick={() => changeIndex(i)}
 					/>
 				))}
 			</div>

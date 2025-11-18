@@ -1,4 +1,73 @@
+.pointWrapper {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
 .point {
 	position: absolute;
-	
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 6px;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background-color: var(--color-neutral-contrast);
+	translate: -50% -50%;
+	cursor: pointer;
+	transform-origin: 50% 50%;
+	transition:
+		width .3s var(--transition-primary),
+		background-color .3s var(--transition-primary),
+		border .3s var(--transition-primary);
+
+	&Active, &:hover {
+		width: 56px;
+		background-color: var(--color-neutral);
+		border: 1px solid #303E58;
+
+		.index {
+			scale: 1;
+		}
+	}
+
+	&Active {
+		.title {
+			scale: 1;
+		}
+	}
+
+	&::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		width: 100%;
+		height: 100%;
+		padding: 15px;
+	}
+}
+
+.index {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	color: var(--color-neutral-contrast);
+	scale: 0;
+	transition: scale .3s var(--transition-primary);
+}
+
+.title {
+	display: block;
+	position: absolute;
+	left: calc(100% + 20px);
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--color-neutral-contrast);
+	font-size: 20px;
+	font-weight: 700;
+	scale: 0;
+	transition: scale .3s var(--transition-primary);
 }

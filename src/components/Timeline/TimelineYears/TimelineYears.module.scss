@@ -1,0 +1,17 @@
+.years {
+	white-space: nowrap;
+	word-wrap: nowrap;
+	font-size: 200px;
+	font-weight: 700;
+	line-height: 160%;
+}
+
+.year {
+	&:first-child {
+		color: var(--color-secondary);
+	}
+
+	&:last-child {
+		color: var(--color-tertiary);
+	}
+}

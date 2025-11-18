@@ -14,11 +14,11 @@ interface TimelineSectionProps extends BaseComponent {
 export default function TimelineSection({ className, title, data }: TimelineSectionProps) {
 	return (
 		<section className={clsx(styles.section, className)}>
-      <Title>{title}</Title>
+			<Mesh />
+
+      <Title className={styles.title}>{title}</Title>
 
 			<Timeline data={data} />
-
-			<Mesh />
     </section>
 	)
 }

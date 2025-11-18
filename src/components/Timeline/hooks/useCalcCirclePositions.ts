@@ -18,9 +18,10 @@ export function useCalcCirclePositions(
 
 		const radius = circle.offsetWidth / 2;
 		const newPositions: Position[] = [];
+    const additionAngle = -(2 * Math.PI) / count;
 
     for (let i = 0; i < count; i++) {
-      const angle = (2 * Math.PI * i) / count;
+      const angle = (2 * Math.PI * i) / count + additionAngle;
 
       const x = radius + radius * Math.cos(angle);
       const y = radius + radius * Math.sin(angle);
