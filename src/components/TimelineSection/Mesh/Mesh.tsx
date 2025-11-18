@@ -1,11 +1,13 @@
+import clsx from "clsx"
+import { BaseComponent } from "../../../types/root/baseComponent"
 import styles from "./Mesh.module.scss"
 
-interface MeshProps {
+interface MeshProps extends BaseComponent {
 
 }
 
-export default function Mesh({  }: MeshProps) {
+export default function Mesh({ className }: MeshProps) {
 	return (
-		<div className={styles.mesh}></div>
+		<div className={clsx(styles.mesh, className)}></div>
 	)
 }

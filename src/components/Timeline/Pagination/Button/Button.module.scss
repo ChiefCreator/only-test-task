@@ -2,7 +2,7 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 50px;
+	width: clamp(1.563rem, 1.116rem + 2.23vw, 3.125rem);
 	aspect-ratio: 1;
 	position: relative;
 
@@ -22,7 +22,7 @@
 
 .arrow {
 	display: flex;
-	width: 14px;
+	width: clamp(0.438rem, 0.313rem + 0.63vw, 0.875rem);
 	aspect-ratio: 1;
 	stroke: var(--color-neutral-contrast);
 	fill: none;

@@ -1,16 +1,26 @@
 .titleWrapper {
 	display: flex;
-	gap: 78px;
+	gap: clamp(0rem, -8.333rem + 14.81vw, 5rem);
 }
 
 .title {
 	max-width: 353px;
 	line-height: 120%;
 	font-weight: 700;
-	font-size: 56px;
+	font-size: clamp(1.25rem, 0.607rem + 3.21vw, 3.5rem);
 }
 
 .stick {
 	width: 5px;
 	background: linear-gradient(180deg, var(--color-secondary), var(--color-tertiary));
+}
+
+@include max($tablet-l) {
+	.titleWrapper {
+		display: block;
+	}
+	
+	.stick {
+		display: none;
+	}
 }

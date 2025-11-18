@@ -26,6 +26,12 @@ export default function Timeline({ className, data }: TimelineProps) {
 					<Pagination className={styles.pagination} />
 
 					<EventSlider className={styles.eventSlider} data={current.events} />
+
+					<div className={styles.mobilePagination}>
+						<Pagination className={styles.mobileTimelinePagination} />
+
+						<div className={styles.eventSliderPagination} id="eventSliderPagination"></div>
+					</div>
 				</div>
 			</div>
 		</TimelineProvider>

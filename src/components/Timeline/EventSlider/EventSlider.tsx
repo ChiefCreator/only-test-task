@@ -10,6 +10,9 @@ import styles from "./EventSlider.module.scss";
 import EventSliderButton from "./EventSliderButton/EventSliderButton";
 import EventSliderContent from "./EventSliderContent/EventSliderContent";
 
+import 'swiper/css/pagination';
+import { Pagination } from 'swiper/modules';
+
 interface EventSliderProps extends BaseComponent {
 	data: Event[];
 }
@@ -24,8 +27,18 @@ export default function EventSlider({ className, data }: EventSliderProps) {
 		<div className={clsx(styles.sliderWrapper, className)}>
 			<div className={styles.container}>
 				<Swiper
+					pagination={{
+						el: "#eventSliderPagination",
+						clickable: true
+					}}
+					modules={[Pagination]}
 					className={styles.slider}
     		  spaceBetween={80}
+					breakpoints={{
+  				  320: { slidesPerView: 1.5 },
+  				  600: { slidesPerView: 2 },
+  				  900: { slidesPerView: 3 },
+  				}}
     		  slidesPerView={slidesPerView}
 
 					onSwiper={swiper => swiperRef.current = swiper}

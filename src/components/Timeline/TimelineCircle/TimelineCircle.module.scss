@@ -1,10 +1,18 @@
+.circleWrapper {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	transition: transform .6s var(--transition-primary);
+}
+
 .circle {
 	max-width: 530px;
 	width: 100%;
 	aspect-ratio: 1;
 	position: relative;
-	transition: transform .6s var(--transition-primary);
-
+	
 	&::before {
 		content: '';
 		display: block;
@@ -28,8 +36,20 @@
 
 .years {
 	position: absolute;
+	padding: 56px 0;
 	z-index: 1;
 	left: 50%;
 	top: 50%;
 	translate: -50% -50%;
+}
+
+@include max($tablet-l) {
+	.circle {
+		display: none;
+	}
+
+	.years {
+		position: static;
+		translate: 0 0;
+	}
 }

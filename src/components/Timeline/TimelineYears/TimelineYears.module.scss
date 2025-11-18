@@ -3,7 +3,7 @@
 	display: block;
 	white-space: nowrap;
 	word-wrap: nowrap;
-	font-size: 200px;
+	font-size: clamp(3.5rem, 0.929rem + 12.86vw, 12.5rem);
 	font-weight: 700;
 	line-height: 160%;
 }

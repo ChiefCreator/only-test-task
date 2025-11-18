@@ -27,10 +27,16 @@
 	top: 50%;
 
 	&Prev {
-		left: -80px;
+		left: calc(-1 * clamp(0rem, -8.333rem + 14.81vw, 5rem));
 	}
 
 	&Next {
-		left: calc(100% + 40px);
+		right: calc(-1 * clamp(0rem, -8.333rem + 14.81vw, 5rem));
+	}
+}
+
+@include max($tablet-l) {
+	.buttons {
+		display: none;
 	}
 }

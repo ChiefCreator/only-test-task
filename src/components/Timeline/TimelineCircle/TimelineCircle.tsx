@@ -20,19 +20,21 @@ export default memo(function TimelineCircle({ className, data }: TimelineCircleP
 	const { current, index, angle, changeIndex } = useTimelineContext();
 
   return (
-    <div className={clsx(styles.circle, className)} ref={circleRef} style={{ transform: `rotate(${angle}deg)` }}>
-			<div className={styles.points}>
-				{data.map(({ title }, i) => (
-					<Point
-						key={i}
-						isActive={index === i}
-						title={title}
-						index={i + 1}
-						x={positions[i]?.x}
-						y={positions[i]?.y}
-						onClick={() => changeIndex(i)}
-					/>
-				))}
+		<div className={clsx(styles.circleWrapper, className)} style={{ transform: `rotate(${angle}deg)` }}>
+			<div className={styles.circle} ref={circleRef}>
+				<div className={styles.points}>
+					{data.map(({ title }, i) => (
+						<Point
+							key={i}
+							isActive={index === i}
+							title={title}
+							index={i + 1}
+							x={positions[i]?.x}
+							y={positions[i]?.y}
+							onClick={() => changeIndex(i)}
+						/>
+					))}
+				</div>
 			</div>
 
 			<TimelineYears
