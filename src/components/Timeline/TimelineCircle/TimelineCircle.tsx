@@ -20,8 +20,8 @@ export default memo(function TimelineCircle({ className, data }: TimelineCircleP
 	const { current, index, angle, changeIndex } = useTimelineContext();
 
   return (
-		<div className={clsx(styles.circleWrapper, className)} style={{ transform: `rotate(${angle}deg)` }}>
-			<div className={styles.circle} ref={circleRef}>
+		<div className={clsx(styles.circleWrapper, className)}>
+			<div className={styles.circle} ref={circleRef} style={{ transform: `rotate(${angle}deg)` }}>
 				<div className={styles.points}>
 					{data.map(({ title }, i) => (
 						<Point
