@@ -8,6 +8,11 @@ import webpack from "webpack";
 
 import { PATHS } from "./paths.js";
 
+const GLOBAL_SCSS_IMPORTS = `
+  @use "@/assets/styles/_mixin.scss" as *;
+  @use "@/assets/styles/_breakpoints.scss" as *;
+`;
+
 const plugins = [
   new FileManagerPlugin({
     events: {
@@ -93,6 +98,9 @@ export default {
   },
   resolve: {
     extensions: [".tsx", ".ts", ".js"],
+    alias: {
+      "@": PATHS.src.dir,
+    },
   },
   module: {
     strictExportPresence: true,
@@ -136,7 +144,15 @@ export default {
               },
             },
           },
-          "sass-loader",
+          {
+            loader: "sass-loader",
+            options: {
+              sassOptions: {
+                includePaths: [PATHS.src.dir],
+              },
+              additionalData: GLOBAL_SCSS_IMPORTS,
+            }
+          },
         ],
       },
       {
@@ -153,7 +169,15 @@ export default {
               },
             },
           },
-          "sass-loader",
+          {
+            loader: "sass-loader",
+            options: {
+              sassOptions: {
+                includePaths: [PATHS.src.dir],
+              },
+              additionalData: GLOBAL_SCSS_IMPORTS,
+            }
+          },
         ],
       },
       {
