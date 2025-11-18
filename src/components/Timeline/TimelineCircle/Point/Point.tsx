@@ -17,19 +17,23 @@ export default function Point({ className, isActive, title, index, x, y, onClick
 	const { angle } = useTimelineContext();
 
 	return (
+		<div
+			className={styles.pointWrapper}
+			style={{
+				left: x,
+				top: y,
+				rotate: `${-angle}deg`,
+			}}
+		>
 			<button
 				className={clsx(styles.point, isActive && styles.pointActive, className)}
-				style={{
-					left: x,
-					top: y,
-					rotate: `${-angle}deg`,
-				}}
 				type="button"
 				onClick={onClick}
 			>
 				<span className={styles.index}>{index}</span>
-
-				<span className={styles.title}>{title}</span>
 			</button>
+
+			<span className={clsx(styles.title, isActive && styles.titleActive)}>{title}</span>
+		</div>
 	)
 }

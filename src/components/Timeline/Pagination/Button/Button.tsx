@@ -27,7 +27,7 @@ export default function Button({ className, type, onClick }: ButtonProps) {
 				xmlns="http://www.w3.org/2000/svg"
 				viewBox="0 0 9 14"
 			>
-				<path d="M7.66418 0.707108L1.41419 6.95711L7.66418 13.2071" stroke-width="2"/>
+				<path d="M7.66418 0.707108L1.41419 6.95711L7.66418 13.2071" strokeWidth="2"/>
 			</svg>
 		</button>
 	)
